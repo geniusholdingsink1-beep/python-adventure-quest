@@ -1,5 +1,6 @@
 def play_game():
         print("Welcome to Python Adventure Quest!")
+        print("Your mission is to defeat the dragon!")
 
         player_name = input("what is your name, adventurer? ")
 
