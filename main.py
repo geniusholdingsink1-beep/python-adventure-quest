@@ -2,6 +2,7 @@ def show_status(player_name, health, score):
     print("\n===== PLAYER STATUS =====")
     print(f"Player: {player_name}")
     print(f"Health: {health}")
+    print(f"Condition: {get_health_status(health)}")
     print(f"Score: {score}")
     print("=========================")
 
@@ -11,6 +12,18 @@ def heal_player(health):
     if health > 100:
         health = 100
     return health
+
+
+def get_health_status(health):
+    if health <= 0:
+        return "GAME OVER"
+    elif health < 50:
+        return "Critical"
+    elif health < 100:
+        return "Injured"
+    else:
+        return "Full health"
+
 
 
 def play_game():
