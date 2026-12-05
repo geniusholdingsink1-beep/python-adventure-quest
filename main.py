@@ -6,6 +6,13 @@ def show_status(player_name, health, score):
     print("=========================")
 
 
+def heal_player(health):
+    health += 20
+    if health > 100:
+        health = 100
+    return health
+
+
 def play_game():
     print("Welcome to Python Adventure Quest!")
     print("Your mission is to defeat the dragon!")
@@ -98,10 +105,7 @@ def play_game():
         score += 10
         print(f"You earned 10 points! Your score is now {score}.")
         print(f"You found a healing potion! Your inventory: {inventory}")
-        health += 20
-
-        if health > 100:
-            health = 100
+        health = heal_player(health)
 
         inventory.remove("potion")
 
